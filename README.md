@@ -79,16 +79,16 @@ finance-chatbot/
 │── README.md                 # Documentation
 │── requirements.txt          # Python dependencies
 │── .env                     # Environment variables
-│── Dockerfile              # Container configuration
+│──Dockerfile              # Container configuration
 │── .gitignore              # Git ignore rules
+|──app.py
+|──store_index.py
+|──setup.py  
 │
 ├── .github/                # GitHub Actions workflows
 │   └── workflows/
 │       └── cicd.yaml      # CI/CD pipeline
-│
-├── app/                    # Main application package
-│   ├── __init__.py
-│   └── app.py             # Flask application entry point
+│           # Flask application entry point
 │
 ├── src/                   # Source code
 │   ├── __init__.py
@@ -102,7 +102,7 @@ finance-chatbot/
 │   └── trials.ipynb      # Jupyter notebooks
 │
 ├── static/               # Static web assets
-│   ├── css/
+│   ├── style.css
 │
 │
 │
@@ -122,25 +122,25 @@ finance-chatbot/
 
 ```bash
 git clone https://github.com/nadiralam/finance-chatbot.git
-cd Finance_Chatbot
+cd Finance-Chatbot
 ```
 
 ### STEP 2: Create a virtual environment
 
 ```bash
-python -m venv finance_chatbot
+python -m venv finance-chatbot
 ```
 
 **Activate virtual environment:**
 
 Linux/Mac:
 ```bash
-source finance_chatbot/bin/activate
+source finance-chatbot/bin/activate
 ```
 
 Windows:
 ```bash
-finance_chatbot\Scripts\activate
+finance-chatbot\Scripts\activate
 ```
 
 ### STEP 3: Install dependencies
@@ -303,18 +303,24 @@ Add these secrets to your GitHub repository:
 The project includes a `Dockerfile` for containerization:
 
 ```dockerfile
-FROM python:3.9-slim
+# base image
+FROM python:3.14
 
+# WORK DIRECTORY
 WORKDIR /app
 
-COPY requirements.txt .
+# copy
+COPY . /app
+
+# run 
 RUN pip install -r requirements.txt
 
-COPY . .
+# port 
+EXPOSE 5000
 
-EXPOSE 8080
+# COMMAND
+CMD ["python3", "app.py"]
 
-CMD ["python", "app.py"]
 ```
 
 ### 6. GitHub Actions Workflow
